@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+spring:
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  datasource:
+    url: jdbc:h2:file:./data/todo
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# Swagger UI 설정
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+    display-request-duration: true
+    show-extensions: true
+    show-common-extensions: true
+  show-actuator: false
+
+# 애플리케이션 설정
+app:
+  webhook:
+    enabled: true
+    rag-agent:
+      url: http://localhost:5000
+    timeout: 5000  # 웹훅 요청 타임아웃 (밀리초)
+  cors:
+    enabled: true
+    allowed-origins: 
+      - http://localhost:3000
+      - http://localhost:8501  # Streamlit 기본 포트
+      - http://127.0.0.1:8501

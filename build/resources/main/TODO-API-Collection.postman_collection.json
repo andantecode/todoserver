@@ -1,0 +1,265 @@
+{
+  "info": {
+    "name": "TODO CRUD API",
+    "description": "TODO 관리 시스템 API Collection",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "TODO Management",
+      "item": [
+        {
+          "name": "Create TODO",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Spring Boot 학습\",\n  \"description\": \"Spring Boot 기초부터 심화까지 학습\",\n  \"priority\": \"HIGH\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/todos",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos"]
+            }
+          }
+        },
+        {
+          "name": "Get All TODOs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/todos",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos"]
+            }
+          }
+        },
+        {
+          "name": "Get TODO by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/todos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update TODO",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"수정된 제목\",\n  \"description\": \"수정된 설명\",\n  \"priority\": \"MEDIUM\",\n  \"completed\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/todos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete TODO",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/todos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Toggle TODO Completion",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/todos/1/toggle",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos", "1", "toggle"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "TODO Queries",
+      "item": [
+        {
+          "name": "Get Completed TODOs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/todos/status/completed",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos", "status", "completed"]
+            }
+          }
+        },
+        {
+          "name": "Get Pending TODOs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/todos/status/pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos", "status", "pending"]
+            }
+          }
+        },
+        {
+          "name": "Get High Priority TODOs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/todos/priority/HIGH",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos", "priority", "HIGH"]
+            }
+          }
+        },
+        {
+          "name": "Get Medium Priority TODOs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/todos/priority/MEDIUM",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos", "priority", "MEDIUM"]
+            }
+          }
+        },
+        {
+          "name": "Get Low Priority TODOs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/todos/priority/LOW",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos", "priority", "LOW"]
+            }
+          }
+        },
+        {
+          "name": "Search TODOs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/todos/search?keyword=Spring",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos", "search"],
+              "query": [
+                {
+                  "key": "keyword",
+                  "value": "Spring"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Statistics",
+      "item": [
+        {
+          "name": "Get TODO Statistics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/todos/statistics",
+              "host": ["{{baseUrl}}"],
+              "path": ["todos", "statistics"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Test Cases",
+      "item": [
+        {
+          "name": "Error Test Cases",
+          "item": [
+            {
+              "name": "Get Non-existent TODO (404)",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/todos/999",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["todos", "999"]
+                }
+              }
+            },
+            {
+              "name": "Create TODO without Title (400)",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"제목 없는 TODO\",\n  \"priority\": \"MEDIUM\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/todos",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["todos"]
+                }
+              }
+            },
+            {
+              "name": "Invalid Priority (400)",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/todos/priority/INVALID",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["todos", "priority", "INVALID"]
+                }
+              }
+            },
+            {
+              "name": "Invalid Status (400)",
+              "request": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/todos/status/invalid_status",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["todos", "status", "invalid_status"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
